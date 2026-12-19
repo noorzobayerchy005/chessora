@@ -1,376 +1,807 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071426">
-<meta name="google-site-verification" content="EjfblrSz1-YhK6fp_Pny9QvMRzUDnretd2lIq2sBF0I">
-<meta name="google-site-verification" content="-rEfRlT667ekW9_oGEUM4CLuGyVk1yEmJ6qe0OJYq6g">
-<title>CHESSORA — Bangladesh Chess Network</title>
-<meta name="description" content="CHESSORA — Bangladesh Chess Network. দাবা শিখুন, পাজল সমাধান করুন এবং অনলাইনে বটের বিরুদ্ধে খেলুন।">
-<meta property="og:title" content="CHESSORA — Bangladesh Chess Network">
-<meta property="og:description" content="Learn, solve, play and grow together with CHESSORA.">
-<style>
-:root{--navy:#071426;--panel:#10253d;--panel2:#0b1b2d;--cyan:#29d9f5;--white:#f5fbff;--muted:#b4c5d6;--line:#294057;--gold:#f5c96a;--green:#68d6a4}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:86px}
-body{font-family:"Noto Sans Bengali","Segoe UI",sans-serif;color:var(--white);background:var(--navy);line-height:1.7}
-a{color:inherit}
-button,select{font:inherit}
-.container{width:min(1140px,92%);margin:auto}
-header{position:sticky;top:0;z-index:20;background:rgba(7,20,38,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:1.45rem;font-weight:900;letter-spacing:2px}
-.brand img{width:50px;height:50px;object-fit:contain;flex-shrink:0}
-.brand small{display:block;color:var(--cyan);font-size:.6rem;letter-spacing:1.25px}
-.links{display:flex;align-items:center;gap:22px}
-.links a{text-decoration:none;color:var(--muted);font-size:.92rem}
-.links a:hover{color:var(--cyan)}
-.menu{display:none;background:transparent;color:white;border:1px solid var(--line);border-radius:9px;padding:6px 12px;font-size:20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 21px;border-radius:30px;text-decoration:none;font-weight:800;border:1px solid transparent;transition:.2s;cursor:pointer}
-.btn:hover{transform:translateY(-2px)}
-.primary{background:var(--cyan);color:#03080e}
-.secondary{border-color:#456178;color:var(--white);background:transparent}
-.hero{padding:76px 0;background:radial-gradient(ellipse at 82% 18%,#12364a 0%,var(--navy) 57%)}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:46px}
-.eyebrow,.kicker{color:var(--cyan);font-weight:900;font-size:.78rem;letter-spacing:2px;margin-bottom:13px}
-h1{font-size:clamp(2.5rem,5.4vw,4.5rem);line-height:1.2;margin-bottom:20px}
-.accent{color:var(--cyan)}
-.intro{font-size:1.06rem;color:var(--muted);margin-bottom:26px}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-.note{margin-top:18px;color:#8ea7bb;font-size:.88rem}
-.hero-art{min-height:360px;display:grid;place-items:center;position:relative;border:1px solid #24465b;border-radius:25px;background:radial-gradient(circle,#12364a,var(--navy) 72%);overflow:hidden}
-.hero-board{width:min(70%,280px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border:6px solid #030a12;transform:rotate(-3deg);box-shadow:0 20px 55px #0009}
-.hero-board span{display:grid;place-items:center;font-family:"Segoe UI Symbol",serif;font-size:clamp(15px,3vw,29px);line-height:1}
-.light{background:#d9f5fa;color:#071426}.dark{background:#17637b;color:#fff}
-.float{position:absolute;padding:8px 12px;background:#071426;border:1px solid var(--line);border-radius:10px;font-size:.77rem}
-.float strong{display:block;color:var(--cyan);font-size:.64rem;letter-spacing:1px}.float.top{right:12px;top:14px}.float.bottom{left:12px;bottom:14px}
-section.content{padding:72px 0}.soft{background:var(--panel2);border-block:1px solid var(--line)}
-.heading{text-align:center;max-width:740px;margin:0 auto 36px}.heading p,.card p,.about-copy p,.cta p{color:var(--muted)}
-h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.3;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{padding:24px;background:linear-gradient(145deg,#10253d,#0a1929);border:1px solid var(--line);border-radius:18px;transition:.2s}
-.card:hover{border-color:#27839a;transform:translateY(-3px)}
-.symbol{font-size:1.8rem;color:var(--cyan);margin-bottom:8px}.card h3{margin-bottom:7px;font-size:1.12rem}
-/* Chess game */
-.game-wrap{display:grid;grid-template-columns:minmax(280px,1.05fr) minmax(270px,.95fr);gap:22px;align-items:start}
-.board-shell{padding:16px;background:linear-gradient(145deg,#10253d,#091827);border:1px solid var(--line);border-radius:20px}
-.board-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;color:var(--muted);font-size:.88rem}
-#chessBoard{width:100%;max-width:590px;aspect-ratio:1;margin:auto;display:grid;grid-template-columns:repeat(8,1fr);border:5px solid #030a12;border-radius:4px;overflow:hidden;box-shadow:0 12px 35px #0007}
-.square{border:0;position:relative;display:grid;place-items:center;aspect-ratio:1;cursor:pointer;padding:0;font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;font-size:clamp(25px,5.6vw,54px);line-height:1;user-select:none}
-.square:focus-visible{outline:3px solid var(--gold);outline-offset:-4px;z-index:2}
-.square.white-square{background:#dcecf0;color:#101b26}.square.black-square{background:#397b8b;color:#fff}
-.square.selected{box-shadow:inset 0 0 0 5px var(--cyan)}
-.square.last-move{background-image:linear-gradient(#f5c96a55,#f5c96a55)}
-.square.legal:after{content:"";position:absolute;width:22%;height:22%;border-radius:50%;background:#07142655}
-.square.capture:after{content:"";position:absolute;inset:5%;border:4px solid #e3b85f;border-radius:50%}
-.square .piece{position:relative;z-index:1;filter:drop-shadow(0 1px 1px #0005)}
-.board-legend{display:flex;justify-content:space-between;color:#8ea7bb;font-size:.75rem;margin-top:10px}
-.game-panel{padding:22px;background:linear-gradient(145deg,#10253d,#0a1929);border:1px solid var(--line);border-radius:20px}
-.game-panel h3{font-size:1.22rem;margin-bottom:12px}
-.status{padding:12px 14px;background:#071426;border:1px solid var(--line);border-radius:12px;color:var(--cyan);font-weight:800;margin-bottom:16px;min-height:50px}
-.control-group{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-.control-group label{display:block;color:var(--muted);font-size:.82rem;margin-bottom:5px}
-.control-group select{width:100%;background:#071426;color:var(--white);border:1px solid #456178;border-radius:9px;padding:10px;min-width:0}
-.game-buttons{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
-.game-buttons .btn{padding:9px 15px;font-size:.88rem}
-.moves-box{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
-.moves-head{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin-bottom:8px}
-#moveList{display:flex;flex-direction:column;gap:3px;max-height:190px;overflow:auto;padding-right:4px}
-.move-row{display:grid;grid-template-columns:35px 1fr 1fr;gap:8px;padding:4px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
-.move-row:nth-child(odd){background:#ffffff08}.move-no{color:#8ea7bb}.move-san{font-weight:700}
-.game-note{font-size:.8rem;color:#8ea7bb;margin-top:13px}
-.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
-.brand-panel{text-align:center;padding:42px 15px;background:radial-gradient(circle,#12364a,var(--panel) 75%);border:1px solid #24465b;border-radius:22px}
-.brand-panel img{display:block;width:min(220px,80%);max-height:160px;object-fit:contain;margin:0 auto 16px}.brand-panel strong{font-size:2rem;letter-spacing:3px}.brand-panel p{color:var(--cyan);font-size:.72rem;letter-spacing:1px}
-.about-copy p{margin-bottom:14px}
-.cta{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:30px;background:linear-gradient(110deg,#103248,#10253d);border:1px solid #245065;border-radius:22px}.cta p{margin-top:8px}
-.card a{color:var(--muted);overflow-wrap:anywhere}.card a:hover{color:var(--cyan)}
-footer{border-top:1px solid var(--line);padding:25px 0;color:#9ab0c2;font-size:.85rem}.footer-inner{display:flex;justify-content:space-between;gap:18px}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-@media(max-width:850px){.hero-grid,.about-grid,.game-wrap{grid-template-columns:1fr}.hero-grid{gap:30px}.links{display:none;position:absolute;top:78px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:15px;padding:20px 5%;background:var(--navy);border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.nav-cta{display:none}.grid{grid-template-columns:repeat(2,1fr)}.hero-art{min-height:320px}.game-wrap{max-width:650px;margin:auto}}
-@media(max-width:560px){.hero{padding:52px 0}.grid{grid-template-columns:1fr}.actions{flex-direction:column}.actions .btn{text-align:center}.content{padding:58px 0!important}.cta,.footer-inner{flex-direction:column;align-items:flex-start}.cta .btn{width:100%}.hero-art{min-height:285px}.brand{font-size:1.2rem}.board-shell{padding:8px}.game-panel{padding:16px}.square{font-size:clamp(23px,8vw,43px)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <meta name="google-site-verification" content="EjfblrSz1-YhK6fp_Pny9QvMRzUDnretd2lIq2sBF0I">
+  <meta name="google-site-verification" content="-rEfRlT667ekW9_oGEUM4CLuGyVk1yEmJ6qe0OJYq6g">
+  <meta name="description" content="CHESSORA — Bangladesh Chess Network. Learn, solve, play and grow together.">
+  <meta property="og:title" content="CHESSORA — Bangladesh Chess Network">
+  <meta property="og:description" content="Learn, solve, play and grow together with CHESSORA.">
+  <title>CHESSORA — Bangladesh Chess Network</title>
+  <style>
+    :root {
+      --bg: #06111f;
+      --bg-soft: #0a1b2d;
+      --panel: #0e2238;
+      --panel-2: #122b43;
+      --cyan: #35def5;
+      --cyan-soft: rgba(53, 222, 245, .14);
+      --white: #f4faff;
+      --muted: #a9bdcf;
+      --line: rgba(151, 190, 216, .17);
+      --gold: #f2c66d;
+      --green: #74e0ad;
+      --red: #ff7e88;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      min-width: 320px;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 8% 4%, rgba(21, 104, 132, .18), transparent 28rem),
+        radial-gradient(circle at 92% 27%, rgba(32, 84, 126, .16), transparent 26rem),
+        var(--bg);
+      font-family: "Noto Sans Bengali", "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(1160px, 92%); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      border-bottom: 1px solid var(--line);
+      background: rgba(6, 17, 31, .88);
+      backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; min-width: 0; }
+    .brand img { width: 48px; height: 48px; object-fit: contain; flex: 0 0 auto; }
+    .brand-name { font-size: 1.36rem; font-weight: 950; letter-spacing: 2px; line-height: 1.15; }
+    .brand-name small { display: block; margin-top: 5px; color: var(--cyan); font-size: .59rem; letter-spacing: 1.25px; }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .91rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--cyan); }
+    .menu-toggle { display: none; color: var(--white); background: transparent; border: 1px solid var(--line); border-radius: 12px; padding: 7px 12px; font-size: 1.2rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 11px 19px; border-radius: 999px;
+      border: 1px solid transparent; text-decoration: none; font-weight: 850;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: #04101a; background: linear-gradient(120deg, #58ebfa, #25c9e8); box-shadow: 0 10px 28px rgba(53, 222, 245, .17); }
+    .btn-outline { color: var(--white); background: rgba(255,255,255,.025); border-color: rgba(174, 210, 231, .28); }
+    .btn-outline:hover { border-color: var(--cyan); }
+    .hero { padding: 82px 0 74px; }
+    .hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: 54px; align-items: center; }
+    .eyebrow, .section-kicker { color: var(--cyan); font-size: .75rem; font-weight: 950; letter-spacing: 2.2px; }
+    .eyebrow { margin-bottom: 15px; }
+    h1 { max-width: 680px; font-size: clamp(2.5rem, 5.3vw, 4.65rem); line-height: 1.16; letter-spacing: -.8px; margin-bottom: 20px; }
+    .accent { color: var(--cyan); }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: 1.04rem; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { color: #829db2; margin-top: 19px; font-size: .88rem; }
+    .hero-visual {
+      min-height: 420px; position: relative; display: grid; place-items: center;
+      overflow: hidden; border: 1px solid rgba(74, 161, 188, .25); border-radius: 30px;
+      background: radial-gradient(circle at 50% 40%, rgba(22, 104, 133, .34), rgba(7, 22, 39, .2) 62%);
+      box-shadow: var(--shadow);
+    }
+    .hero-visual::before, .hero-visual::after { content: ""; position: absolute; border: 1px solid rgba(53, 222, 245, .12); border-radius: 50%; }
+    .hero-visual::before { width: 360px; height: 360px; }
+    .hero-visual::after { width: 440px; height: 440px; }
+    .mini-board { width: min(68%, 292px); display: grid; grid-template-columns: repeat(8, 1fr); z-index: 1; transform: rotate(-3deg); border: 6px solid #06101a; box-shadow: 0 28px 55px rgba(0,0,0,.4); }
+    .mini-square { aspect-ratio: 1; display: grid; place-items: center; font-size: clamp(15px, 2.7vw, 27px); line-height: 1; }
+    .mini-light { background: #e2f5f7; color: #071426; }
+    .mini-dark { background: #17617a; color: #fff; }
+    .float-tag { position: absolute; z-index: 2; padding: 9px 13px; border: 1px solid var(--line); border-radius: 13px; background: rgba(5, 17, 30, .9); box-shadow: 0 12px 30px rgba(0,0,0,.2); font-size: .78rem; }
+    .float-tag strong { display: block; color: var(--cyan); font-size: .62rem; letter-spacing: 1.4px; }
+    .float-top { top: 20px; right: 18px; }
+    .float-bottom { bottom: 18px; left: 18px; }
+    .section { padding: 78px 0; }
+    .section-soft { background: linear-gradient(180deg, rgba(12, 31, 50, .78), rgba(8, 24, 41, .72)); border-block: 1px solid var(--line); }
+    .section-heading { max-width: 760px; text-align: center; margin: 0 auto 40px; }
+    .section-kicker { margin-bottom: 10px; }
+    h2 { font-size: clamp(1.9rem, 4vw, 2.85rem); line-height: 1.28; margin-bottom: 12px; }
+    .section-heading p { color: var(--muted); }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .feature-card { padding: 24px; border: 1px solid var(--line); border-radius: 19px; background: linear-gradient(145deg, rgba(18, 43, 67, .92), rgba(9, 26, 44, .9)); transition: transform .2s, border-color .2s; }
+    .feature-card:hover { transform: translateY(-4px); border-color: rgba(53, 222, 245, .5); }
+    .feature-icon { width: 45px; height: 45px; display: grid; place-items: center; margin-bottom: 13px; border-radius: 14px; color: var(--cyan); background: var(--cyan-soft); font-size: 1.55rem; }
+    .feature-card h3 { font-size: 1.08rem; margin-bottom: 7px; }
+    .feature-card p { color: var(--muted); font-size: .93rem; }
+    .play-section { padding: 82px 0; }
+    .play-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(285px, .75fr); gap: 22px; align-items: start; }
+    .game-shell, .side-panel { border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(145deg, rgba(15, 36, 58, .98), rgba(8, 24, 41, .98)); box-shadow: var(--shadow); }
+    .game-shell { padding: 21px; }
+    .game-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 17px; }
+    .game-title h3 { font-size: 1.18rem; }
+    .game-title p { color: var(--muted); font-size: .82rem; }
+    .live-pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border: 1px solid rgba(116,224,173,.25); border-radius: 999px; color: var(--green); background: rgba(116,224,173,.08); font-size: .72rem; font-weight: 850; white-space: nowrap; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+    .player-strip { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; margin-bottom: 11px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.025); }
+    .player-name { display: flex; align-items: center; gap: 9px; font-size: .87rem; font-weight: 800; }
+    .player-avatar { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 9px; background: rgba(255,255,255,.09); font-size: 1rem; }
+    .player-clock { color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+    .board-frame { width: min(100%, 610px); margin-inline: auto; padding: 8px; border: 1px solid rgba(53,222,245,.28); border-radius: 15px; background: #06111c; }
+    .chess-board { width: 100%; display: grid; grid-template-columns: repeat(8, 1fr); overflow: hidden; border-radius: 7px; aspect-ratio: 1; user-select: none; touch-action: manipulation; }
+    .square { position: relative; display: grid; place-items: center; min-width: 0; border: 0; padding: 0; aspect-ratio: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; line-height: 1; }
+    .square.light { background: #dcebef; }
+    .square.dark { background: #317b91; }
+    .square:focus-visible { z-index: 3; outline: 3px solid #f6d77e; outline-offset: -3px; }
+    .piece { position: relative; z-index: 1; font-size: clamp(25px, 5.1vw, 49px); line-height: 1; filter: drop-shadow(0 2px 1px rgba(0,0,0,.18)); }
+    .piece.white-piece { color: #fff; text-shadow: -1px -1px 0 #33495b, 1px -1px 0 #33495b, -1px 1px 0 #33495b, 1px 1px 0 #33495b, 0 3px 2px #1b3347; }
+    .piece.black-piece { color: #132638; text-shadow: 0 1px 1px rgba(255,255,255,.45); }
+    .square.last-move::after { content: ""; position: absolute; inset: 0; background: rgba(246, 216, 114, .34); }
+    .square.selected::after { content: ""; position: absolute; inset: 0; background: rgba(53, 222, 245, .42); box-shadow: inset 0 0 0 3px rgba(9, 66, 82, .6); }
+    .square.legal::before { content: ""; position: absolute; z-index: 2; width: 23%; height: 23%; border-radius: 50%; background: rgba(5, 27, 39, .35); }
+    .square.legal.has-piece::before { width: 86%; height: 86%; background: transparent; border: 5px solid rgba(5, 27, 39, .34); }
+    .square.in-check { box-shadow: inset 0 0 0 5px rgba(255, 85, 95, .85); }
+    .coord { position: absolute; z-index: 3; left: 4px; bottom: 2px; font: 700 9px/1 "Segoe UI", sans-serif; opacity: .7; pointer-events: none; }
+    .light .coord { color: #285367; }
+    .dark .coord { color: #eafaff; }
+    .board-caption { display: flex; justify-content: space-between; gap: 10px; color: #819db2; font-size: .72rem; padding: 9px 2px 0; }
+    .game-status { display: flex; align-items: center; gap: 9px; min-height: 42px; margin-top: 13px; padding: 9px 12px; border-radius: 12px; color: var(--muted); background: rgba(255,255,255,.035); font-size: .86rem; }
+    .status-icon { color: var(--cyan); font-size: 1rem; }
+    .game-status.warning { color: #ffe3a3; background: rgba(242,198,109,.09); }
+    .game-status.success { color: var(--green); background: rgba(116,224,173,.09); }
+    .game-status.danger { color: #ffb3b9; background: rgba(255,126,136,.09); }
+    .game-controls { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+    .control-btn { min-height: 39px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 11px; color: var(--white); background: rgba(255,255,255,.035); font-size: .8rem; font-weight: 800; }
+    .control-btn:hover { border-color: var(--cyan); background: var(--cyan-soft); }
+    .control-btn.primary-control { color: #06121d; border-color: transparent; background: var(--cyan); }
+    .control-btn:disabled { opacity: .42; cursor: not-allowed; }
+    .side-panel { padding: 19px; }
+    .panel-block + .panel-block { margin-top: 18px; padding-top: 17px; border-top: 1px solid var(--line); }
+    .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
+    .panel-heading h3 { font-size: .96rem; }
+    .panel-heading span { color: #7892a8; font-size: .7rem; }
+    .field-label { display: block; margin: 10px 0 6px; color: var(--muted); font-size: .77rem; font-weight: 750; }
+    .field-select { width: 100%; min-height: 42px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 11px; color: var(--white); background: #0a1a2b; outline: none; }
+    .field-select:focus { border-color: var(--cyan); }
+    .field-select option { color: var(--white); background: #0a1a2b; }
+    .setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .move-list { min-height: 140px; max-height: 215px; overflow: auto; padding: 7px; border: 1px solid var(--line); border-radius: 12px; background: rgba(0,0,0,.12); }
+    .move-row { display: grid; grid-template-columns: 34px 1fr 1fr; gap: 7px; padding: 5px 7px; border-radius: 7px; font: .82rem/1.6 "Segoe UI", sans-serif; }
+    .move-row:nth-child(odd) { background: rgba(255,255,255,.035); }
+    .move-number { color: #7892a8; }
+    .move-san { color: var(--white); font-weight: 750; }
+    .empty-moves { padding: 17px 5px; color: #7892a8; text-align: center; font-size: .8rem; }
+    .captured-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: .78rem; }
+    .captured-pieces { min-height: 27px; font-family: "Segoe UI Symbol", sans-serif; font-size: 1.23rem; letter-spacing: 1px; }
+    .small-note { margin-top: 11px; color: #809bb0; font-size: .72rem; line-height: 1.6; }
+    .about-layout { display: grid; grid-template-columns: .82fr 1.18fr; align-items: center; gap: 42px; }
+    .logo-card { padding: 45px 20px; text-align: center; border: 1px solid rgba(53,222,245,.2); border-radius: 24px; background: radial-gradient(circle, rgba(20,83,108,.55), rgba(14,34,56,.55) 72%); }
+    .logo-card img { display: block; width: min(210px, 75%); max-height: 165px; object-fit: contain; margin: 0 auto 15px; }
+    .logo-card strong { display: block; font-size: 1.85rem; letter-spacing: 3px; }
+    .logo-card p { color: var(--cyan); font-size: .7rem; letter-spacing: 1.2px; }
+    .about-copy p { margin: 13px 0; color: var(--muted); }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .contact-card { padding: 21px; border: 1px solid var(--line); border-radius: 17px; background: rgba(14,34,56,.8); }
+    .contact-card h3 { margin-bottom: 5px; font-size: 1rem; }
+    .contact-card p, .contact-card a { color: var(--muted); font-size: .84rem; overflow-wrap: anywhere; }
+    .contact-card a:hover { color: var(--cyan); }
+    .contact-symbol { color: var(--cyan); font-size: 1.35rem; margin-bottom: 7px; }
+    .join-banner { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 30px; border: 1px solid rgba(53,222,245,.2); border-radius: 23px; background: linear-gradient(110deg, rgba(16,57,76,.88), rgba(14,34,56,.9)); }
+    .join-banner p { margin-top: 5px; color: var(--muted); }
+    footer { padding: 25px 0; border-top: 1px solid var(--line); color: #8ea6b9; font-size: .82rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .footer-brand { color: var(--white); font-weight: 900; letter-spacing: 1px; }
+    .promotion-backdrop { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; padding: 20px; background: rgba(0,0,0,.72); }
+    .promotion-backdrop.show { display: grid; }
+    .promotion-box { width: min(360px, 100%); padding: 22px; border: 1px solid var(--line); border-radius: 20px; background: #0d2238; box-shadow: var(--shadow); text-align: center; }
+    .promotion-box h3 { margin-bottom: 5px; }
+    .promotion-box p { color: var(--muted); font-size: .85rem; }
+    .promotion-options { display: flex; justify-content: center; gap: 10px; margin-top: 17px; }
+    .promotion-choice { width: 58px; height: 58px; border: 1px solid var(--line); border-radius: 13px; color: var(--white); background: #17344e; font: 2.1rem/1 "Segoe UI Symbol", sans-serif; }
+    .promotion-choice:hover { border-color: var(--cyan); background: var(--cyan-soft); }
+    .load-error { display: none; margin-top: 12px; padding: 12px; border: 1px solid rgba(255,126,136,.35); border-radius: 12px; color: #ffc0c5; background: rgba(255,126,136,.08); font-size: .82rem; }
+    .load-error.show { display: block; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr 1fr; gap: 25px; }
+      .play-layout { grid-template-columns: 1fr; }
+      .side-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .panel-block + .panel-block { margin-top: 0; padding-top: 0; border-top: 0; }
+      .panel-block:last-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 700px) {
+      .nav-links { display: none; position: absolute; top: 77px; left: 0; right: 0; padding: 18px 5%; flex-direction: column; align-items: flex-start; gap: 14px; border-bottom: 1px solid var(--line); background: rgba(6,17,31,.98); }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: block; }
+      .nav-join { display: none; }
+      .hero { padding: 56px 0; }
+      .hero-grid, .about-layout { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 340px; }
+      .feature-grid, .contact-grid { grid-template-columns: repeat(2, 1fr); }
+      .side-panel { display: block; }
+      .panel-block + .panel-block { margin-top: 18px; padding-top: 17px; border-top: 1px solid var(--line); }
+      .panel-block:last-child { grid-column: auto; }
+    }
+    @media (max-width: 520px) {
+      .brand-name { font-size: 1.12rem; }
+      .brand img { width: 42px; height: 42px; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+      .hero-visual { min-height: 300px; }
+      .section, .play-section { padding: 59px 0; }
+      .feature-grid, .contact-grid { grid-template-columns: 1fr; }
+      .game-shell { padding: 12px; }
+      .game-top { align-items: flex-start; }
+      .live-pill { font-size: .65rem; }
+      .piece { font-size: clamp(23px, 8vw, 39px); }
+      .board-frame { padding: 5px; }
+      .setup-grid { grid-template-columns: 1fr; }
+      .join-banner, .footer-inner { flex-direction: column; align-items: flex-start; }
+      .join-banner .btn { width: 100%; }
+      .float-tag { font-size: .7rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
 </head>
 <body>
-<header>
-<nav class="container" aria-label="প্রধান নেভিগেশন">
-<a class="brand" href="#home" aria-label="CHESSORA — Bangladesh Chess Network">
-<img src="a_clean_transparent_background_logo_image_png_sty-1.png" alt="CHESSORA logo">
-<span>CHESSORA<small>BANGLADESH CHESS NETWORK</small></span>
-</a>
-<div class="links" id="navLinks">
-<a href="#home">হোম</a><a href="#play">অনলাইনে খেলুন</a><a href="#activities">কার্যক্রম</a><a href="#about">আমাদের সম্পর্কে</a><a href="#contact">যোগাযোগ</a>
-</div>
-<a class="btn primary nav-cta" href="https://www.facebook.com/share/g/18sv1ouSJR/" target="_blank" rel="noopener noreferrer">কমিউনিটিতে যোগ দিন ↗</a>
-<button class="menu" id="menuToggle" type="button" aria-label="মেনু খুলুন" aria-expanded="false">☰</button>
-</nav>
-</header>
-<main>
-<section class="hero" id="home">
-<div class="container hero-grid">
-<div>
-<div class="eyebrow">BANGLADESH CHESS NETWORK</div>
-<h1>দাবার পরের চাল,<br><span class="accent">এবার খেলুন একসাথে</span></h1>
-<p class="intro">CHESSORA হলো বাংলাদেশের দাবাপ্রেমীদের শেখা, অনুশীলন, পাজল সমাধান এবং একে অন্যের সঙ্গে যুক্ত হওয়ার একটি কমিউনিটি। এখন ওয়েবসাইট থেকেই কম্পিউটার বটের বিরুদ্ধে দাবা খেলুন।</p>
-<div class="actions"><a class="btn primary" href="#play">♟ এখনই খেলুন</a><a class="btn secondary" href="https://www.facebook.com/share/g/18sv1ouSJR/" target="_blank" rel="noopener noreferrer">Facebook কমিউনিটিতে যোগ দিন ↗</a></div>
-<p class="note">শিখুন • ভাবুন • খেলুন • একসাথে উন্নতি করুন</p>
-</div>
-<div class="hero-art"><div class="float top"><strong>THINK AHEAD</strong>পরের চাল ভাবুন</div><div class="hero-board" id="heroBoard" aria-hidden="true"></div><div class="float bottom"><strong>CHESSORA COMMUNITY</strong>প্রতিটি চাল গুরুত্বপূর্ণ</div></div>
-</div>
-</section>
-<section class="content" id="play">
-<div class="container">
-<div class="heading"><div class="kicker">PLAY CHESS ONLINE</div><h2>বোর্ডে নামুন, <span class="accent">আপনার চাল দিন</span></h2><p>একই ওয়েবসাইটে বটের বিরুদ্ধে অথবা একই ডিভাইসে বন্ধুর সঙ্গে দাবা খেলুন। ঘুঁটি নির্বাচন করে গন্তব্য ঘরে চাপ দিন।</p></div>
-<div class="game-wrap">
-<div class="board-shell">
-<div class="board-topline"><span id="boardLabel">আপনি: সাদা</span><span>CHESSORA BOARD</span></div>
-<div id="chessBoard" role="group" aria-label="দাবার বোর্ড"></div>
-<div class="board-legend"><span>♙ সাদা ঘুঁটি</span><span>কালো ঘুঁটি ♟</span></div>
-</div>
-<div class="game-panel">
-<h3>গেম সেটিংস</h3>
-<div class="status" id="gameStatus" aria-live="polite">গেম প্রস্তুত হচ্ছে...</div>
-<div class="control-group">
-<div><label for="modeSelect">খেলার ধরন</label><select id="modeSelect"><option value="bot">কম্পিউটার বটের বিরুদ্ধে</option><option value="local">একই ডিভাইসে ২ জন</option></select></div>
-<div><label for="sideSelect">আপনি কোন পাশে?</label><select id="sideSelect"><option value="w">সাদা ঘুঁটি</option><option value="b">কালো ঘুঁটি</option></select></div>
-</div>
-<div class="control-group" id="difficultyGroup">
-<div><label for="levelSelect">বটের শক্তি</label><select id="levelSelect"><option value="easy">সহজ</option><option value="normal" selected>মাঝারি</option><option value="hard">কঠিন (প্রাথমিক)</option></select></div>
-<div><label for="promotionSelect">পদোন্নতি</label><select id="promotionSelect"><option value="q">কুইন (স্বয়ংক্রিয়)</option><option value="r">রুক</option><option value="b">বিশপ</option><option value="n">নাইট</option></select></div>
-</div>
-<div class="game-buttons"><button class="btn primary" id="newGameBtn" type="button">↻ নতুন গেম</button><button class="btn secondary" id="undoBtn" type="button">↶ চাল ফিরিয়ে নিন</button></div>
-<div class="moves-box"><div class="moves-head"><strong>চালের তালিকা</strong><span id="moveCount">০ চাল</span></div><div id="moveList"><p class="game-note">এখনো কোনো চাল দেওয়া হয়নি।</p></div></div>
-<p class="game-note">নোট: এই বটটি আপাতত সাধারণ কৌশলভিত্তিক। এটি Stockfish-এর মতো শক্তিশালী বিশ্লেষণ ইঞ্জিন নয়।</p>
-</div>
-</div>
-</div>
-</section>
-<section class="content soft" id="activities">
-<div class="container"><div class="heading"><div class="kicker">WHAT WE DO</div><h2>দাবার প্রতি ভালোবাসা, <span class="accent">একটি কমিউনিটিতে</span></h2><p>দাবা শেখা ও অনুশীলনের আনন্দ আরও মানুষের কাছে পৌঁছে দেওয়াই আমাদের লক্ষ্য।</p></div>
-<div class="grid">
-<article class="card"><div class="symbol">♟</div><h3>দাবা শেখা</h3><p>নিয়ম, কৌশল ও পরিকল্পনা শিখুন এবং প্রতিটি খেলায় নিজের দক্ষতা বাড়ান।</p></article>
-<article class="card"><div class="symbol">♞</div><h3>দৈনিক দাবা পাজল</h3><p>দাবার ধাঁধা সমাধান করে কৌশলগত চিন্তা ও বোর্ড দেখার অভ্যাস গড়ে তুলুন।</p></article>
-<article class="card"><div class="symbol">♙</div><h3>অনলাইনে দাবা</h3><p>ওয়েবসাইট থেকেই বটের বিরুদ্ধে অথবা একই ডিভাইসে বন্ধুর সঙ্গে খেলুন।</p></article>
-<article class="card"><div class="symbol">◎</div><h3>অনুশীলন ও উন্নতি</h3><p>নিজের ভুল থেকে শিখুন, চাল বিশ্লেষণ করুন এবং নিয়মিত অনুশীলনে এগিয়ে যান।</p></article>
-<article class="card"><div class="symbol">♜</div><h3>কমিউনিটি আপডেট</h3><p>দাবা-সম্পর্কিত আলোচনা ও কার্যক্রমের জন্য Facebook কমিউনিটির সঙ্গে থাকুন।</p></article>
-<article class="card"><div class="symbol">✦</div><h3>সবার জন্য স্বাগতম</h3><p>আপনি নতুন খেলোয়াড় হোন বা অভিজ্ঞ—দাবা শেখার আগ্রহই এখানে গুরুত্বপূর্ণ।</p></article>
-</div></div>
-</section>
-<section class="content" id="about"><div class="container about-grid">
-<div class="brand-panel"><img src="a_clean_transparent_background_logo_image_png_sty-1.png" alt="CHESSORA logo"><strong>CHESSORA</strong><p>BANGLADESH CHESS NETWORK</p></div>
-<div class="about-copy"><div class="kicker">ABOUT CHESSORA</div><h2>বাংলাদেশে দাবার <span class="accent">সংযোগ আরও শক্তিশালী</span> করি</h2><p>CHESSORA — Bangladesh Chess Network এমন একটি কমিউনিটি, যেখানে দাবাকে ঘিরে শেখা, কৌশল চর্চা, অনুশীলন এবং পারস্পরিক সহযোগিতাকে গুরুত্ব দেওয়া হয়।</p><p>আমরা চাই আরও বেশি মানুষ দাবার আনন্দ আবিষ্কার করুক, নিয়মিত অনুশীলন করুক এবং একটি ইতিবাচক দাবা পরিবেশের অংশ হোক।</p><a class="btn secondary" href="https://www.facebook.com/share/1Ct5UQ9ULZ/" target="_blank" rel="noopener noreferrer">আমাদের Facebook পেজ দেখুন ↗</a></div>
-</div></section>
-<section class="content soft"><div class="container cta"><div><div class="kicker">YOUR NEXT MOVE</div><h2>আপনার দাবার যাত্রা <span class="accent">এখান থেকেই</span></h2><p>পাজল সমাধান করুন, প্রশ্ন করুন, অন্যদের কাছ থেকে শিখুন—CHESSORA কমিউনিটিতে যুক্ত হোন।</p></div><a class="btn primary" href="https://www.facebook.com/share/g/18sv1ouSJR/" target="_blank" rel="noopener noreferrer">Facebook গ্রুপে যোগ দিন ↗</a></div></section>
-<section class="content" id="contact"><div class="container"><div class="heading"><div class="kicker">GET IN TOUCH</div><h2>যোগাযোগ ও সংযোগ</h2><p>CHESSORA সম্পর্কে জানতে বা কমিউনিটির সঙ্গে যুক্ত হতে নিচের মাধ্যমগুলো ব্যবহার করুন।</p></div>
-<div class="grid">
-<div class="card"><div class="symbol">✉</div><h3>ইমেইল</h3><a href="mailto:noorzobayerchowdhurymahir@gmail.com">noorzobayerchowdhurymahir@gmail.com</a></div>
-<div class="card"><div class="symbol">f</div><h3>Facebook পেজ</h3><a href="https://www.facebook.com/share/1Ct5UQ9ULZ/" target="_blank" rel="noopener noreferrer">পেজ দেখুন ↗</a></div>
-<div class="card"><div class="symbol">♟</div><h3>Facebook কমিউনিটি</h3><a href="https://www.facebook.com/share/g/18sv1ouSJR/" target="_blank" rel="noopener noreferrer">গ্রুপে যোগ দিন ↗</a></div>
-<div class="card"><div class="symbol">☎</div><h3>ফোন</h3><a href="tel:01632819847">01632819847</a></div>
-<div class="card"><div class="symbol">⌖</div><h3>অবস্থান</h3><p>বাংলাদেশ</p></div>
-<div class="card"><div class="symbol">♙</div><h3>CHESSORA</h3><p>Bangladesh Chess Network</p></div>
-</div></div></section>
-</main>
-<footer><div class="container footer-inner"><p><strong>CHESSORA</strong><br>BANGLADESH CHESS NETWORK</p><p>© 2026 CHESSORA. দাবার প্রতি ভালোবাসা, সবার জন্য।</p></div></footer>
-<!-- chess.js supplies legal chess moves and game rules. The simple bot is written below. -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="প্রধান নেভিগেশন">
+      <a class="brand" href="#home" aria-label="CHESSORA — Bangladesh Chess Network">
+        <img src="a_clean_transparent_background_logo_image_png_sty-1.png" alt="CHESSORA logo">
+        <span class="brand-name">CHESSORA<small>BANGLADESH CHESS NETWORK</small></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">হোম</a><a href="#play">খেলুন</a><a href="#features">সুবিধাসমূহ</a><a href="#about">আমাদের সম্পর্কে</a><a href="#contact">যোগাযোগ</a>
+      </div>
+      <a class="btn btn-primary nav-join" href="https://www.facebook.com/share/g/18sv1ouSJR/" target="_blank" rel="noopener noreferrer">কমিউনিটিতে যোগ দিন ↗</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="মেনু খুলুন" aria-expanded="false">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">BANGLADESH CHESS NETWORK</div>
+          <h1>পরের চালটি হোক <span class="accent">আরও বুদ্ধিদীপ্ত</span></h1>
+          <p class="hero-copy">CHESSORA হলো বাংলাদেশের দাবাপ্রেমীদের শেখা, অনুশীলন, পাজল সমাধান এবং একে অন্যের সঙ্গে যুক্ত হওয়ার জায়গা। এখন ওয়েবসাইটেই Bot-এর বিরুদ্ধে অথবা একই ডিভাইসে বন্ধুর সঙ্গে দাবা খেলুন।</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#play">♟ এখনই দাবা খেলুন</a>
+            <a class="btn btn-outline" href="https://www.facebook.com/share/g/18sv1ouSJR/" target="_blank" rel="noopener noreferrer">Facebook কমিউনিটি ↗</a>
+          </div>
+          <p class="hero-note">শিখুন • ভাবুন • খেলুন • একসাথে উন্নতি করুন</p>
+        </div>
+        <div class="hero-visual" aria-label="দাবার বোর্ডের নকশা">
+          <div class="float-tag float-top"><strong>THINK AHEAD</strong>পরের চাল ভাবুন</div>
+          <div class="mini-board" id="miniBoard" aria-hidden="true"></div>
+          <div class="float-tag float-bottom"><strong>CHESSORA COMMUNITY</strong>প্রতিটি চাল গুরুত্বপূর্ণ</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="features">
+      <div class="container">
+        <div class="section-heading"><div class="section-kicker">PLAY • LEARN • IMPROVE</div><h2>দাবার জন্য <span class="accent">একটি জায়গা</span></h2><p>নিজের গতিতে শিখুন, নিয়মিত খেলুন এবং প্রতিটি ভুল থেকে উন্নতি করুন।</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-icon">♟</div><h3>Bot-এর বিরুদ্ধে খেলুন</h3><p>তিনটি প্রাথমিক কঠিনতার স্তরে কম্পিউটারের সঙ্গে অনুশীলন করুন।</p></article>
+          <article class="feature-card"><div class="feature-icon">♞</div><h3>দুইজনের Local Game</h3><p>একই মোবাইল বা কম্পিউটারে বন্ধু কিংবা পরিবারের সঙ্গে খেলুন।</p></article>
+          <article class="feature-card"><div class="feature-icon">◎</div><h3>চালের হিসাব রাখুন</h3><p>প্রতিটি চালের SAN notation ও সম্পূর্ণ চালের তালিকা দেখুন।</p></article>
+          <article class="feature-card"><div class="feature-icon">↶</div><h3>Undo ও Board Flip</h3><p>প্রয়োজনে চাল ফিরিয়ে নিন এবং বোর্ডের দিক পরিবর্তন করুন।</p></article>
+          <article class="feature-card"><div class="feature-icon">♛</div><h3>সঠিক দাবার নিয়ম</h3><p>ক্যাসলিং, এন-পাসাঁ, প্রমোশন, চেক ও চেকমেটসহ বৈধ চাল।</p></article>
+          <article class="feature-card"><div class="feature-icon">✦</div><h3>সবার জন্য</h3><p>নতুন খেলোয়াড় থেকে অভিজ্ঞ—সবাই অনুশীলন করতে পারবেন।</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="play-section" id="play">
+      <div class="container">
+        <div class="section-heading"><div class="section-kicker">CHESSORA PLAY ARENA</div><h2>আপনার পরের চাল <span class="accent">এখানেই</span></h2><p>একটি মোড বেছে নিন, বোর্ডে ঘুঁটিতে চাপ দিন এবং চাল দিন।</p></div>
+        <div class="play-layout">
+          <div class="game-shell">
+            <div class="game-top"><div class="game-title"><h3>♟ CHESSORA Chess Board</h3><p>Tap a piece, then tap its destination square.</p></div><div class="live-pill"><span class="live-dot"></span> PLAY NOW</div></div>
+            <div class="player-strip"><div class="player-name"><span class="player-avatar" id="topAvatar">♟</span><span id="topPlayer">Black</span></div><span class="player-clock" id="topCaptured">Captured: —</span></div>
+            <div class="board-frame"><div class="chess-board" id="chessBoard" role="grid" aria-label="Interactive chess board"></div><div class="board-caption"><span id="boardOrientation">White at bottom</span><span>CHESSORA</span></div></div>
+            <div class="player-strip" style="margin-top:11px;margin-bottom:0"><div class="player-name"><span class="player-avatar" id="bottomAvatar">♙</span><span id="bottomPlayer">White</span></div><span class="player-clock" id="bottomCaptured">Captured: —</span></div>
+            <div class="game-status" id="gameStatus" aria-live="polite"><span class="status-icon">●</span><span>গেম প্রস্তুত। White to move.</span></div>
+            <div class="game-controls">
+              <button class="control-btn primary-control" id="newGameBtn" type="button">＋ New Game</button>
+              <button class="control-btn" id="undoBtn" type="button">↶ Undo</button>
+              <button class="control-btn" id="flipBtn" type="button">⇅ Flip Board</button>
+              <button class="control-btn" id="resignBtn" type="button">⚑ Resign</button>
+            </div>
+            <div class="load-error" id="loadError" role="alert">দাবার নিয়মের লাইব্রেরি লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে পেজটি Reload করুন।</div>
+          </div>
+
+          <aside class="side-panel">
+            <div class="panel-block">
+              <div class="panel-heading"><h3>গেম সেটআপ</h3><span>GAME SETTINGS</span></div>
+              <label class="field-label" for="gameMode">খেলার ধরন</label>
+              <select class="field-select" id="gameMode"><option value="bot">Play vs Computer Bot</option><option value="local">Two Players — Same Device</option></select>
+              <div id="botSettings">
+                <div class="setup-grid">
+                  <div><label class="field-label" for="difficulty">Bot Level</label><select class="field-select" id="difficulty"><option value="easy">Beginner</option><option value="medium" selected>Intermediate</option><option value="hard">Advanced</option></select></div>
+                  <div><label class="field-label" for="playerColor">আপনার ঘুঁটি</label><select class="field-select" id="playerColor"><option value="w">White</option><option value="b">Black</option></select></div>
+                </div>
+              </div>
+              <button class="control-btn primary-control" id="applySettingsBtn" type="button" style="width:100%;margin-top:14px">Start New Game</button>
+              <p class="small-note">Bot-এর শক্তি প্রাথমিক heuristic search দিয়ে নির্ধারিত। এটি Stockfish নয়; শক্তিশালী বিশ্লেষণ ইঞ্জিন পরে যুক্ত করা যাবে।</p>
+            </div>
+            <div class="panel-block">
+              <div class="panel-heading"><h3>চালের তালিকা</h3><span>MOVE HISTORY</span></div>
+              <div class="move-list" id="moveList"><div class="empty-moves">এখনো কোনো চাল দেওয়া হয়নি।</div></div>
+            </div>
+            <div class="panel-block">
+              <div class="panel-heading"><h3>Captured Pieces</h3><span>CAPTURES</span></div>
+              <div class="captured-row"><span>White captured</span><span class="captured-pieces" id="whiteCaptured">—</span></div>
+              <div class="captured-row"><span>Black captured</span><span class="captured-pieces" id="blackCaptured">—</span></div>
+              <p class="small-note">নোট: এটি একই ডিভাইসে চলা গেম। আলাদা ডিভাইসের খেলোয়াড়দের Live Multiplayer এখনো যুক্ত করা হয়নি।</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+      <section class="section section-soft" id="about">
+      <div class="container about-layout">
+        <div class="logo-card"><img src="a_clean_transparent_background_logo_image_png_sty-1.png" alt="CHESSORA logo"><strong>CHESSORA</strong><p>BANGLADESH CHESS NETWORK</p></div>
+        <div class="about-copy"><div class="section-kicker">ABOUT CHESSORA</div><h2>বাংলাদেশে দাবার <span class="accent">সংযোগ আরও শক্তিশালী</span> করি</h2><p>CHESSORA — Bangladesh Chess Network এমন একটি কমিউনিটি, যেখানে দাবাকে ঘিরে শেখা, কৌশল চর্চা এবং পারস্পরিক সহযোগিতাকে গুরুত্ব দেওয়া হয়।</p><p>আমরা চাই আরও বেশি মানুষ দাবার আনন্দ আবিষ্কার করুক, নিয়মিত অনুশীলন করুক এবং একটি ইতিবাচক দাবা পরিবেশের অংশ হোক।</p><a class="btn btn-outline" href="https://www.facebook.com/share/1Ct5UQ9ULZ/" target="_blank" rel="noopener noreferrer">আমাদের Facebook পেজ ↗</a></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-heading"><div class="section-kicker">GET IN TOUCH</div><h2>যোগাযোগ ও <span class="accent">সংযোগ</span></h2><p>CHESSORA সম্পর্কে জানতে বা কমিউনিটির সঙ্গে যুক্ত হতে যোগাযোগ করুন।</p></div>
+        <div class="contact-grid">
+          <div class="contact-card"><div class="contact-symbol">✉</div><h3>ইমেইল</h3><a href="mailto:noorzobayerchowdhurymahir@gmail.com">noorzobayerchowdhurymahir@gmail.com</a></div>
+          <div class="contact-card"><div class="contact-symbol">☎</div><h3>ফোন</h3><a href="tel:01632819847">01632819847</a></div>
+          <div class="contact-card"><div class="contact-symbol">f</div><h3>Facebook পেজ</h3><a href="https://www.facebook.com/share/1Ct5UQ9ULZ/" target="_blank" rel="noopener noreferrer">পেজ দেখুন ↗</a></div>
+          <div class="contact-card"><div class="contact-symbol">♟</div><h3>Facebook কমিউনিটি</h3><a href="https://www.facebook.com/share/g/18sv1ouSJR/" target="_blank" rel="noopener noreferrer">গ্রুপে যোগ দিন ↗</a></div>
+          <div class="contact-card"><div class="contact-symbol">⌖</div><h3>অবস্থান</h3><p>বাংলাদেশ</p></div>
+          <div class="contact-card"><div class="contact-symbol">✦</div><h3>আমাদের লক্ষ্য</h3><p>Learn • Solve • Play • Grow</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container join-banner"><div><div class="section-kicker">YOUR NEXT MOVE</div><h2>দাবার যাত্রায় <span class="accent">আমাদের সঙ্গে থাকুন</span></h2><p>পাজল সমাধান করুন, খেলুন, প্রশ্ন করুন এবং অন্যদের কাছ থেকে শিখুন।</p></div><a class="btn btn-primary" href="https://www.facebook.com/share/g/18sv1ouSJR/" target="_blank" rel="noopener noreferrer">Facebook গ্রুপে যোগ দিন ↗</a></div>
+    </section>
+  </main>
+
+  <div class="promotion-backdrop" id="promotionModal" role="dialog" aria-modal="true" aria-labelledby="promotionTitle">
+    <div class="promotion-box"><h3 id="promotionTitle">Pawn Promotion</h3><p>আপনি কোন ঘুঁটিতে প্রমোশন করতে চান?</p><div class="promotion-options" id="promotionOptions"></div></div>
+  </div>
+
+  <footer><div class="container footer-inner"><p><span class="footer-brand">CHESSORA</span><br>BANGLADESH CHESS NETWORK</p><p>© 2026 CHESSORA. দাবার প্রতি ভালোবাসা, সবার জন্য।</p></div></footer>
 <script>
-// Mobile navigation
-const menuToggle=document.getElementById('menuToggle');
-const navLinks=document.getElementById('navLinks');
-menuToggle.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'×':'☰';});
-navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';}));
+    // The small decorative board is independent from the playable game.
+    const miniBoard = document.getElementById("miniBoard");
+    const miniRanks = [
+      ["♜","♞","♝","♛","♚","♝","♞","♜"],
+      ["♟","♟","♟","♟","♟","♟","♟","♟"],
+      ["","","","","","","",""], ["","","","","","","",""],
+      ["","","","","","","",""], ["","","","","","","",""],
+      ["♙","♙","♙","♙","♙","♙","♙","♙"],
+      ["♖","♘","♗","♕","♔","♗","♘","♖"]
+    ];
+    miniRanks.flat().forEach((piece, index) => {
+      const square = document.createElement("span");
+      square.className = "mini-square " + ((Math.floor(index / 8) + index % 8) % 2 === 0 ? "mini-light" : "mini-dark");
+      square.textContent = piece;
+      miniBoard.appendChild(square);
+    });
 
-// Decorative chessboard in the hero section
-const heroPieces=['♜','♞','♝','♛','♚','♝','♞','♜','♟','♟','♟','♟','♟','♟','♟','♟','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','♙','♙','♙','♙','♙','♙','♙','♙','♖','♘','♗','♕','♔','♗','♘','♖'];
-const heroBoard=document.getElementById('heroBoard');
-heroPieces.forEach((piece,index)=>{const cell=document.createElement('span');cell.className=((Math.floor(index/8)+index%8)%2===0?'dark':'light');cell.textContent=piece;heroBoard.appendChild(cell);});
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.textContent = open ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    }));
+  </script>
 
-// Chess game state: initialize only after chess.js is successfully loaded.
-function initializeChessGame(){
-if(typeof Chess==='undefined'){
- document.getElementById('gameStatus').textContent='দাবার নিয়মের ফাইল লোড হয়নি। ইন্টারনেট বা সাইটের JavaScript অনুমতি পরীক্ষা করুন।';
- return;
-}
-{
- const game=new Chess();
- const boardElement=document.getElementById('chessBoard');
- const statusElement=document.getElementById('gameStatus');
- const moveListElement=document.getElementById('moveList');
- const moveCountElement=document.getElementById('moveCount');
- const modeSelect=document.getElementById('modeSelect');
- const sideSelect=document.getElementById('sideSelect');
- const levelSelect=document.getElementById('levelSelect');
- const promotionSelect=document.getElementById('promotionSelect');
- const difficultyGroup=document.getElementById('difficultyGroup');
- const boardLabel=document.getElementById('boardLabel');
- const pieceSymbols={wp:'♙',wn:'♘',wb:'♗',wr:'♖',wq:'♕',wk:'♔',bp:'♟',bn:'♞',bb:'♝',br:'♜',bq:'♛',bk:'♚'};
- const pieceValues={p:100,n:320,b:330,r:500,q:900,k:20000};
- let humanColor='w';
- let selectedSquare=null;
- let legalTargets=[];
- let lastMove=null;
- let botTimer=null;
+  <script type="module">
+    // chess.js handles legal moves and official chess rules. The bot below is a simple local search, not Stockfish.
+    const ENGINE_URLS = [
+      "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm",
+      "https://esm.sh/chess.js@1.4.0"
+    ];
+    let ChessClass = null;
+    for (const url of ENGINE_URLS) {
+      try {
+        const module = await import(url);
+        ChessClass = module.Chess;
+        if (ChessClass) break;
+      } catch (error) {
+        console.warn("Chess library source unavailable:", url, error);
+      }
+    }
 
- function colorName(color){return color==='w'?'সাদা':'কালো';}
- function currentMode(){return modeSelect.value;}
- function botColor(){return humanColor==='w'?'b':'w';}
- function clearSelection(){selectedSquare=null;legalTargets=[];}
- function updateStatus(){
-  if(game.in_checkmate()){
-   const winner=game.turn()==='w'?'কালো':'সাদা';
-   statusElement.textContent='চেকমেট! '+winner+' ঘুঁটির জয়।';
-  }else if(game.in_stalemate()) statusElement.textContent='স্টেলমেট — গেম ড্র।';
-  else if(game.in_threefold_repetition()) statusElement.textContent='একই অবস্থান তিনবার এসেছে — গেম ড্র।';
-  else if(game.insufficient_material()||game.in_draw()) statusElement.textContent='গেম ড্র হয়েছে।';
-  else if(game.in_check()) statusElement.textContent='চেক! '+colorName(game.turn())+' রাজা আক্রমণের মুখে।';
-  else if(currentMode()==='bot' && game.turn()===botColor()) statusElement.textContent='বট ভাবছে...';
-  else statusElement.textContent=colorName(game.turn())+' ঘুঁটির চাল।';
- }
- function renderMoves(){
-  const history=game.history();
-  moveCountElement.textContent=history.length+' চাল';
-  moveListElement.innerHTML='';
-  if(history.length===0){moveListElement.innerHTML='<p class="game-note">এখনো কোনো চাল দেওয়া হয়নি।</p>';return;}
-  for(let i=0;i<history.length;i+=2){
-   const row=document.createElement('div');row.className='move-row';
-   const number=document.createElement('span');number.className='move-no';number.textContent=(Math.floor(i/2)+1)+'.';
-   const white=document.createElement('span');white.className='move-san';white.textContent=history[i]||'';
-   const black=document.createElement('span');black.className='move-san';black.textContent=history[i+1]||'';
-   row.append(number,white,black);moveListElement.appendChild(row);
-  }
-  moveListElement.scrollTop=moveListElement.scrollHeight;
- }
- function renderBoard(){
-  boardElement.innerHTML='';
-  const ranks=humanColor==='w'?[0,1,2,3,4,5,6,7]:[7,6,5,4,3,2,1,0];
-  const files=humanColor==='w'?[0,1,2,3,4,5,6,7]:[7,6,5,4,3,2,1,0];
-  ranks.forEach(rank=>files.forEach(file=>{
-   const squareName=String.fromCharCode(97+file)+(8-rank);
-   const piece=game.get(squareName);
-   const button=document.createElement('button');
-   button.type='button';button.className='square '+((rank+file)%2===0?'black-square':'white-square');
-   button.setAttribute('aria-label',squareName+(piece?' '+colorName(piece.color)+' '+piece.type:' খালি ঘর'));
-   if(selectedSquare===squareName)button.classList.add('selected');
-   if(lastMove && (lastMove.from===squareName||lastMove.to===squareName))button.classList.add('last-move');
-   if(legalTargets.some(move=>move.to===squareName))button.classList.add(piece?'capture':'legal');
-   if(piece){const span=document.createElement('span');span.className='piece';span.textContent=pieceSymbols[piece.color+piece.type];button.appendChild(span);}
-   button.addEventListener('click',()=>handleSquareClick(squareName));
-   boardElement.appendChild(button);
-  }));
- }
- function renderAll(){
-  boardLabel.textContent=currentMode()==='local'?'একই ডিভাইসে দুইজন':'আপনি: '+colorName(humanColor);
-  sideSelect.disabled=currentMode()==='local';
-  difficultyGroup.style.display=currentMode()==='bot'?'grid':'none';
-  renderBoard();renderMoves();updateStatus();
- }
- function makeMove(from,to){
-  const move=game.move({from:from,to:to,promotion:promotionSelect.value});
-  if(!move)return false;
-  lastMove={from:move.from,to:move.to};clearSelection();renderAll();
-  if(currentMode()==='bot'&&!game.game_over()&&game.turn()===botColor())scheduleBotMove();
-  return true;
- }
- function handleSquareClick(square){
-  if(game.game_over())return;
-  if(currentMode()==='bot'&&game.turn()!==humanColor)return;
-  const piece=game.get(square);
-  if(selectedSquare){
-   if(square===selectedSquare){clearSelection();renderBoard();return;}
-   const target=legalTargets.find(move=>move.to===square);
-   if(target){makeMove(selectedSquare,square);return;}
-   if(piece&&piece.color===game.turn()){
-    selectedSquare=square;legalTargets=game.moves({square:square,verbose:true});renderBoard();return;
-   }
-   clearSelection();renderBoard();return;
-  }
-  if(piece&&piece.color===game.turn()){
-   selectedSquare=square;legalTargets=game.moves({square:square,verbose:true});renderBoard();
-  }
- }
- function evaluatePosition(forColor){
-  if(game.in_checkmate())return game.turn()===forColor?-100000:100000;
-  let score=0;
-  const board=game.board();
-  board.forEach((row,r)=>row.forEach((piece,c)=>{
-   if(!piece)return;
-   let value=pieceValues[piece.type];
-   const center=7-(Math.abs(3.5-r)+Math.abs(3.5-c));
-   if(piece.type==='p')value+=(piece.color==='w'?(6-r):(r-1))*5;
-   if(piece.type==='n'||piece.type==='b')value+=center*5;
-   if(piece.type==='q')value+=center*2;
-   score+=piece.color===forColor?value:-value;
-  }));
-  return score;
- }
- function chooseBotMove(){
-  const moves=game.moves({verbose:true});
-  if(!moves.length)return null;
-  const level=levelSelect.value;
-  if(level==='easy')return moves[Math.floor(Math.random()*moves.length)];
-  const scored=[];
-  moves.forEach(move=>{
-   game.move({from:move.from,to:move.to,promotion:move.promotion||'q'});
-   let score=evaluatePosition(botColor());
-   if(game.in_check())score+=24;
-   if(game.in_checkmate())score+=100000;
-   game.undo();
-   scored.push({move:move,score:score});
-  });
-  scored.sort((a,b)=>b.score-a.score);
-  if(level==='hard')return scored[0].move;
-  const shortlist=scored.slice(0,Math.min(4,scored.length));
-  return shortlist[Math.floor(Math.random()*shortlist.length)].move;
- }
- function scheduleBotMove(){
-  clearTimeout(botTimer);statusElement.textContent='বট ভাবছে...';
-  botTimer=setTimeout(()=>{
-   if(currentMode()!=='bot'||game.game_over()||game.turn()!==botColor())return;
-   const move=chooseBotMove();
-   if(move){const result=game.move({from:move.from,to:move.to,promotion:move.promotion||'q'});if(result)lastMove={from:result.from,to:result.to};}
-   clearSelection();renderAll();
-  },500);
- }
- function startNewGame(){
-  clearTimeout(botTimer);game.reset();lastMove=null;clearSelection();
-  humanColor=sideSelect.value;renderAll();
-  if(currentMode()==='bot'&&humanColor==='b')scheduleBotMove();
- }
- function undoMoves(){
-  clearTimeout(botTimer);
-  if(game.history().length===0)return;
-  game.undo();
-  if(currentMode()==='bot'&&game.history().length>0&&game.turn()!==humanColor)game.undo();
-  const history=game.history({verbose:true});
-  lastMove=history.length?{from:history[history.length-1].from,to:history[history.length-1].to}:null;
-  clearSelection();renderAll();
- }
- document.getElementById('newGameBtn').addEventListener('click',startNewGame);
- document.getElementById('undoBtn').addEventListener('click',undoMoves);
- modeSelect.addEventListener('change',startNewGame);
- sideSelect.addEventListener('change',startNewGame);
- renderAll();
-}
-}
+    const $ = id => document.getElementById(id);
+    const boardElement = $("chessBoard");
+    const statusElement = $("gameStatus");
+    const moveListElement = $("moveList");
+    const loadError = $("loadError");
+    const promotionModal = $("promotionModal");
+    const PIECES = {
+      wk: "♔", wq: "♕", wr: "♖", wb: "♗", wn: "♘", wp: "♙",
+      bk: "♚", bq: "♛", br: "♜", bb: "♝", bn: "♞", bp: "♟"
+    };
+    const PIECE_VALUES = { p: 100, n: 320, b: 335, r: 500, q: 900, k: 20000 };
+    let chess = null;
+    let gameMode = "bot";
+    let playerColor = "w";
+    let orientation = "w";
+    let difficulty = "medium";
+    let selectedSquare = null;
+    let legalTargets = [];
+    let lastMove = null;
+    let botThinking = false;
+    let resigned = false;
+    let pendingPromotion = null;
+    let gameToken = 0;
 
-// Load the chess rules library from cdnjs, then try jsDelivr as a fallback.
-(function loadChessLibrary(){
- const status=document.getElementById('gameStatus');
- function loadFallback(){
-  const fallback=document.createElement('script');
-  fallback.src='https://cdn.jsdelivr.net/npm/chess.js@0.10.3/chess.js';
-  fallback.onload=initializeChessGame;
-  fallback.onerror=()=>{status.textContent='গেম চালু করা যায়নি: দাবার নিয়মের লাইব্রেরি লোড হয়নি। আপনার ওয়েবসাইটে বাহ্যিক JavaScript/CDN অনুমোদিত কি না পরীক্ষা করুন।';};
-  document.head.appendChild(fallback);
- }
- const primary=document.createElement('script');
- primary.src='https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.js';
- primary.onload=initializeChessGame;
- primary.onerror=loadFallback;
- document.head.appendChild(primary);
-})();
-</script>
+    if (!ChessClass) {
+      loadError.classList.add("show");
+      statusElement.innerHTML = '<span class="status-icon">!</span><span>গেম ইঞ্জিন লোড হয়নি। ইন্টারনেট সংযোগ দিয়ে Reload করুন।</span>';
+      ["newGameBtn", "applySettingsBtn", "undoBtn", "flipBtn", "resignBtn"].forEach(id => $(id).disabled = true);
+    } else {
+      chess = new ChessClass();
+      initializeGame();
+    }
+
+    function setStatus(message, tone = "") {
+      statusElement.className = "game-status" + (tone ? " " + tone : "");
+      statusElement.innerHTML = '<span class="status-icon">●</span><span></span>';
+      statusElement.querySelector("span:last-child").textContent = message;
+    }
+
+    function colorName(color) { return color === "w" ? "White" : "Black"; }
+    function squareName(file, rank) { return "abcdefgh"[file] + String(rank); }
+    function clearSelection() { selectedSquare = null; legalTargets = []; }
+
+    function initializeGame() {
+      gameToken++;
+      chess.reset();
+      selectedSquare = null;
+      legalTargets = [];
+      lastMove = null;
+      botThinking = false;
+      resigned = false;
+      pendingPromotion = null;
+      promotionModal.classList.remove("show");
+      orientation = gameMode === "bot" ? playerColor : "w";
+      renderAll();
+      updateStatus();
+      if (gameMode === "bot" && playerColor === "b") scheduleBotMove(gameToken);
+    }
+
+    function renderAll() {
+      renderBoard();
+      renderMoves();
+      renderCaptured();
+      renderPlayerLabels();
+      $("undoBtn").disabled = chess.history().length === 0 || botThinking || resigned;
+      $("resignBtn").disabled = chess.isGameOver() || resigned || botThinking;
+    }
+
+    function getSquareOrder() {
+      const files = orientation === "w" ? [0,1,2,3,4,5,6,7] : [7,6,5,4,3,2,1,0];
+      const ranks = orientation === "w" ? [8,7,6,5,4,3,2,1] : [1,2,3,4,5,6,7,8];
+      const order = [];
+      ranks.forEach(rank => files.forEach(file => order.push(squareName(file, rank))));
+      return order;
+    }
+
+    function checkedKingSquare() {
+      if (!chess.isCheck()) return null;
+      const side = chess.turn();
+      for (const row of chess.board()) {
+        for (const piece of row) {
+          if (piece && piece.type === "k" && piece.color === side) return piece.square;
+        }
+      }
+      return null;
+    }
+
+    function renderBoard() {
+      const boardState = chess.board();
+      const pieceBySquare = new Map();
+      boardState.flat().filter(Boolean).forEach(piece => pieceBySquare.set(piece.square, piece));
+      const checkSquare = checkedKingSquare();
+      boardElement.innerHTML = "";
+      getSquareOrder().forEach((sq, index) => {
+        const piece = pieceBySquare.get(sq);
+        const square = document.createElement("button");
+        square.type = "button";
+        square.className = "square " + (((Math.floor(index / 8) + index % 8) % 2 === 0) ? "light" : "dark");
+        square.setAttribute("role", "gridcell");
+        square.setAttribute("aria-label", sq + (piece ? " " + colorName(piece.color) + " " + piece.type : " empty"));
+        if (selectedSquare === sq) square.classList.add("selected");
+        if (lastMove && (lastMove.from === sq || lastMove.to === sq)) square.classList.add("last-move");
+        if (legalTargets.includes(sq)) square.classList.add("legal");
+        if (piece && legalTargets.includes(sq)) square.classList.add("has-piece");
+        if (checkSquare === sq) square.classList.add("in-check");
+        if (piece) {
+          const glyph = document.createElement("span");
+          glyph.className = "piece " + (piece.color === "w" ? "white-piece" : "black-piece");
+          glyph.textContent = PIECES[piece.color + piece.type];
+          square.appendChild(glyph);
+        }
+        const fileEdge = orientation === "w" ? index % 8 === 0 : index % 8 === 0;
+        const rankLabel = orientation === "w" ? 8 - Math.floor(index / 8) : 1 + Math.floor(index / 8);
+        const fileLabel = "abcdefgh"[orientation === "w" ? index % 8 : 7 - (index % 8)];
+        if (fileEdge) {
+          const coord = document.createElement("span");
+          coord.className = "coord";
+          coord.textContent = rankLabel;
+          square.appendChild(coord);
+        }
+        if (Math.floor(index / 8) === 7) {
+          const coord = document.createElement("span");
+          coord.className = "coord";
+          coord.style.left = "auto";
+          coord.style.right = "4px";
+          coord.textContent = fileLabel;
+          square.appendChild(coord);
+        }
+        square.addEventListener("click", () => onSquareClick(sq));
+        boardElement.appendChild(square);
+      });
+      $("boardOrientation").textContent = orientation === "w" ? "White at bottom" : "Black at bottom";
+    }
+
+    function isHumanTurn() {
+      return gameMode === "local" || chess.turn() === playerColor;
+    }
+
+    function onSquareClick(sq) {
+      if (!chess || chess.isGameOver() || resigned || botThinking || !isHumanTurn()) return;
+      const piece = chess.get(sq);
+      if (selectedSquare && legalTargets.includes(sq)) {
+        const moveOptions = chess.moves({ square: selectedSquare, verbose: true }).filter(move => move.to === sq);
+        const promotionMove = moveOptions.find(move => move.promotion);
+        if (promotionMove) {
+          openPromotion(selectedSquare, sq);
+          return;
+        }
+        commitMove(selectedSquare, sq);
+        return;
+      }
+      if (piece && piece.color === chess.turn()) {
+        selectedSquare = sq;
+        legalTargets = chess.moves({ square: sq, verbose: true }).map(move => move.to);
+      } else {
+        clearSelection();
+      }
+      renderBoard();
+    }
+
+    function openPromotion(from, to) {
+      pendingPromotion = { from, to };
+      const box = $("promotionOptions");
+      box.innerHTML = "";
+      const color = chess.turn();
+      ["q", "r", "b", "n"].forEach(type => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "promotion-choice";
+        button.textContent = PIECES[color + type];
+        button.setAttribute("aria-label", "Promote to " + type);
+        button.addEventListener("click", () => {
+          const move = pendingPromotion;
+          pendingPromotion = null;
+          promotionModal.classList.remove("show");
+          if (move) commitMove(move.from, move.to, type);
+        });
+        box.appendChild(button);
+      });
+      promotionModal.classList.add("show");
+    }
+
+    function commitMove(from, to, promotion = "q") {
+      try {
+        const played = chess.move({ from, to, promotion });
+        if (!played) return;
+        lastMove = { from: played.from, to: played.to };
+        clearSelection();
+        renderAll();
+        updateStatus();
+        if (gameMode === "bot" && !chess.isGameOver() && !resigned && chess.turn() !== playerColor) {
+          scheduleBotMove(gameToken);
+        }
+      } catch (error) {
+        console.error("Invalid move:", error);
+        clearSelection();
+        renderBoard();
+      }
+    }
+
+    function renderMoves() {
+      const history = chess.history();
+      if (!history.length) {
+        moveListElement.innerHTML = '<div class="empty-moves">এখনো কোনো চাল দেওয়া হয়নি।</div>';
+        return;
+      }
+      moveListElement.innerHTML = "";
+      for (let i = 0; i < history.length; i += 2) {
+        const row = document.createElement("div");
+        row.className = "move-row";
+        const number = document.createElement("span");
+        number.className = "move-number";
+        number.textContent = (Math.floor(i / 2) + 1) + ".";
+        const white = document.createElement("span");
+        white.className = "move-san";
+        white.textContent = history[i] || "";
+        const black = document.createElement("span");
+        black.className = "move-san";
+        black.textContent = history[i + 1] || "";
+        row.append(number, white, black);
+        moveListElement.appendChild(row);
+      }
+      moveListElement.scrollTop = moveListElement.scrollHeight;
+    }
+
+    function renderCaptured() {
+      const history = chess.history({ verbose: true });
+      const capturedByWhite = history.filter(move => move.color === "w" && move.captured).map(move => PIECES["b" + move.captured]);
+      const capturedByBlack = history.filter(move => move.color === "b" && move.captured).map(move => PIECES["w" + move.captured]);
+      $("whiteCaptured").textContent = capturedByWhite.join(" ") || "—";
+      $("blackCaptured").textContent = capturedByBlack.join(" ") || "—";
+      $("topCaptured").textContent = "Captured: " + ((orientation === "w" ? capturedByBlack : capturedByWhite).join("") || "—");
+      $("bottomCaptured").textContent = "Captured: " + ((orientation === "w" ? capturedByWhite : capturedByBlack).join("") || "—");
+    }
+
+    function renderPlayerLabels() {
+      const topColor = orientation === "w" ? "b" : "w";
+      const bottomColor = orientation === "w" ? "w" : "b";
+      const topName = gameMode === "bot" && topColor !== playerColor ? "Computer Bot" : colorName(topColor);
+      const bottomName = gameMode === "bot" && bottomColor !== playerColor ? "Computer Bot" : colorName(bottomColor);
+      $("topPlayer").textContent = topName + " (" + colorName(topColor) + ")";
+      $("bottomPlayer").textContent = bottomName + " (" + colorName(bottomColor) + ")";
+      $("topAvatar").textContent = topColor === "w" ? "♙" : "♟";
+      $("bottomAvatar").textContent = bottomColor === "w" ? "♙" : "♟";
+    }
+
+    function updateStatus() {
+      if (resigned) return;
+      if (chess.isCheckmate()) {
+        setStatus("Checkmate! " + colorName(chess.turn() === "w" ? "b" : "w") + " wins.", "success");
+      } else if (chess.isStalemate()) {
+        setStatus("Stalemate — গেম ড্র।", "warning");
+      } else if (chess.isThreefoldRepetition()) {
+        setStatus("Threefold repetition — গেম ড্র।", "warning");
+      } else if (chess.isInsufficientMaterial()) {
+        setStatus("Insufficient material — গেম ড্র।", "warning");
+      } else if (chess.isDrawByFiftyMoves()) {
+        setStatus("৫০ চালের নিয়মে গেম ড্র।", "warning");
+      } else if (chess.isDraw()) {
+        setStatus("Game drawn.", "warning");
+      } else if (chess.isCheck()) {
+        setStatus(colorName(chess.turn()) + " is in CHECK!", "danger");
+      } else if (botThinking) {
+        setStatus("Computer Bot চাল ভাবছে…", "warning");
+      } else {
+        const who = gameMode === "bot" && chess.turn() !== playerColor ? "Computer Bot" : colorName(chess.turn());
+        setStatus(who + " to move.");
+      }
+    }
+
+    function evaluateFor(color) {
+      let score = 0;
+      const center = new Set(["c3","d3","e3","f3","c4","d4","e4","f4","c5","d5","e5","f5","c6","d6","e6","f6"]);
+      for (const row of chess.board()) {
+        for (const piece of row) {
+          if (!piece) continue;
+          const sign = piece.color === color ? 1 : -1;
+          score += sign * PIECE_VALUES[piece.type];
+          if (center.has(piece.square)) score += sign * (piece.type === "p" ? 13 : 7);
+          if (piece.type === "p") {
+            const advancement = piece.color === "w" ? Number(piece.square[1]) - 2 : 7 - Number(piece.square[1]);
+            score += sign * advancement * 4;
+          }
+        }
+      }
+      return score;
+    }
+
+    function search(depth, alpha, beta) {
+      if (chess.isCheckmate()) return -100000 - depth;
+      if (chess.isDraw() || chess.isStalemate() || chess.isInsufficientMaterial()) return 0;
+      if (depth <= 0) return evaluateFor(chess.turn());
+      const moves = chess.moves({ verbose: true });
+      moves.sort((a, b) => (b.captured ? PIECE_VALUES[b.captured] : 0) - (a.captured ? PIECE_VALUES[a.captured] : 0));
+      let best = -Infinity;
+      for (const move of moves) {
+        chess.move({ from: move.from, to: move.to, promotion: move.promotion || "q" });
+        const score = -search(depth - 1, -beta, -alpha);
+        chess.undo();
+        if (score > best) best = score;
+        if (score > alpha) alpha = score;
+        if (alpha >= beta) break;
+      }
+      return best;
+    }
+
+    function chooseBotMove() {
+      const moves = chess.moves({ verbose: true });
+      if (!moves.length) return null;
+      if (difficulty === "easy") {
+        const ranked = moves.map(move => {
+          chess.move({ from: move.from, to: move.to, promotion: move.promotion || "q" });
+          const score = -evaluateFor(chess.turn());
+          chess.undo();
+          return { move, score };
+        }).sort((a, b) => b.score - a.score);
+        const pool = ranked.slice(0, Math.max(1, Math.ceil(ranked.length * .45)));
+        return pool[Math.floor(Math.random() * pool.length)].move;
+      }
+      const depth = difficulty === "hard" ? 3 : 2;
+      let bestScore = -Infinity;
+      let bestMoves = [];
+      for (const move of moves) {
+        chess.move({ from: move.from, to: move.to, promotion: move.promotion || "q" });
+        const score = -search(depth - 1, -Infinity, Infinity);
+        chess.undo();
+        if (score > bestScore) { bestScore = score; bestMoves = [move]; }
+        else if (score === bestScore) bestMoves.push(move);
+      }
+      return bestMoves[Math.floor(Math.random() * bestMoves.length)] || moves[0];
+    }
+
+    function scheduleBotMove(token) {
+      botThinking = true;
+      renderAll();
+      updateStatus();
+      window.setTimeout(() => {
+        if (token !== gameToken || !chess || chess.isGameOver() || resigned) return;
+        const move = chooseBotMove();
+        botThinking = false;
+        if (move) {
+          const played = chess.move({ from: move.from, to: move.to, promotion: move.promotion || "q" });
+          if (played) lastMove = { from: played.from, to: played.to };
+        }
+        clearSelection();
+        renderAll();
+        updateStatus();
+      }, 260);
+    }
+
+    function undoMove() {
+      if (!chess || botThinking || resigned || chess.history().length === 0) return;
+      chess.undo();
+      if (gameMode === "bot" && chess.history().length > 0 && chess.turn() !== playerColor) chess.undo();
+      const history = chess.history({ verbose: true });
+      const previous = history[history.length - 1];
+      lastMove = previous ? { from: previous.from, to: previous.to } : null;
+      clearSelection();
+      renderAll();
+      updateStatus();
+    }
+
+    function resignGame() {
+      if (!chess || chess.isGameOver() || resigned || botThinking) return;
+      resigned = true;
+      const losingSide = gameMode === "bot" ? playerColor : chess.turn();
+      const winner = losingSide === "w" ? "Black" : "White";
+      setStatus(colorName(losingSide) + " resigned. " + winner + " wins.", "danger");
+      renderAll();
+    }
+
+    $("gameMode").addEventListener("change", () => {
+      $("botSettings").style.display = $("gameMode").value === "bot" ? "block" : "none";
+    });
+    $("applySettingsBtn").addEventListener("click", () => {
+      gameMode = $("gameMode").value;
+      difficulty = $("difficulty").value;
+      playerColor = $("playerColor").value;
+      initializeGame();
+    });
+    $("newGameBtn").addEventListener("click", initializeGame);
+    $("undoBtn").addEventListener("click", undoMove);
+    $("flipBtn").addEventListener("click", () => {
+      orientation = orientation === "w" ? "b" : "w";
+      renderAll();
+    });
+    $("resignBtn").addEventListener("click", resignGame);
+  </script>
 </body>
 </html>
